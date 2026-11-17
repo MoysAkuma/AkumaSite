@@ -3,11 +3,67 @@
     {
       "id": "1",
       "title": "Adondevamos.net",
-      "category": "Pagina web",
-      "description": "Pagina web para mostrar tus viajes y votar por destinos deseados.",
+      "category": "Desarrollo web",
+      "description": "Plataforma para mostrar tus viajes y votar por destinos deseados.",
       "image": "portfolio/adondevamos.png",
       "year": "2024",
-      "link": "https://adondevamos.net"
+      "github": "https://github.com/MoysAkuma/adondevamos",
+      "link": "https://adondevamos.net",
+      "tags": ["React", "Node.js", "Supabase", "Redis", "Resend"]
+    },
+    {
+      "id": "2",
+      "title": "Citame",
+      "category": "Desarrollo web",
+      "description": "Plataforma para gestión de citas y reservas.",
+      "image": "/projects/citame.jpg",
+      "github": "https://github.com/MoysAkuma/citame",
+      "tags": ["React", "Node.js", "PostgreSQL"],
+      "year": "2025"
+    },
+    {
+      "id": "3",
+      "title": "Akuma no Toolset",
+      "category": "Desarrollo web",
+      "description": "Pagina con herramientas para desarrolladores.",
+      "image": "/projects/akumanotoolset.jpg",
+      "github": "https://github.com/MoysAkuma/toolset",
+      "link": "https://moysakuma.github.io/toolset/",
+      "tags": ["Node.js", "Express", "PostgreSQL", "JWT"],
+      "year": "2025"
+    },
+    {
+      "id": "4",
+      "title": "CV",
+      "category": "Desarrollo web",
+      "description": "Mi curriculum vitae en formato web.",
+      "image": "/projects/cv.jpg",
+      "github": "https://github.com/MoysAkuma/No.CV",
+      "link": "https://moysakuma.github.io/No.CV/",
+      "tags": ["HTML", "CSS", "JavaScript"],
+      "year": "2025"
+    },
+    {
+      "id": "5",
+      "title": "Control Espacios",
+      "category": "Desarrollo web",
+      "description": "Plataforma para el control de salas, auditorios y espacios comunes.",
+      "image": "/projects/control_espacios.jpg",
+      "github": "https://github.com/MoysAkuma/control-espacios",
+      "link": "https://moysakuma.github.io/control-espacios/",
+      "tags": ["PHP", "HTML", "JavaScript"],
+      "year": "2018"
+    },
+    {
+      "id": "6",
+      "title": "Clinica Dental San Fernando",
+      "category": "Desarrollo web",
+      "description": "Pagina web para la Clinica Dental San Fernando administrada por mi padre y hermana.",
+      "image": "/projects/clinica_dental.jpg",
+      "github": "https://github.com/MoysAkuma/clinica-dental",
+      "link": "https://clinicasanfernandofront.vercel.app",
+      "tags": ["React", "Vite", "Supabase", "Express"],
+      "year": "2026"
     }
   ]
 }

@@ -2,59 +2,43 @@
   "hobbies": [
     {
       "id": "1",
-      "title": "Japon",
+      "title": "Cultura Japonesa",
       "icon": "🇯🇵",
-      "description": "Soy un weeb.He amado japon desde que empece a ver anime por los 2000s, adoro su cultura, su historia y su etica de trabajo, es un pais que admiro y espero poder volver algun dia.",
+      "description": "Soy un weeb. He amado japon desde que empece a ver anime por los 2000s, adoro su cultura, su historia y su etica de trabajo, es un pais que admiro y espero poder volver algun dia.",
       "image": "hobbies/japan.webp",
-      "tags": ["Pais", "Japon", "Viajes"]
+      "tags": [ "Japon", "Viajes"]
     },
     {
       "id": "2",
-      "title": "Gaming",
+      "title": "Videos-juegos",
       "icon": "🎮",
-      "description": "Fan de los videojuegos. Juego desde niño, nintendero desde la cuna, xboxero por la pirateria, PC por facilidad y Playstation por pendejo.",
+      "description": "Fan de los videojuegos, jugador por placer desde niño, nintendero desde la cuna, xboxero por la pirateria, PC por accesibilidad y Playstation por FOMO.",
       "image": "hobbies/gaming.webp",
       "tags": ["RPG", "Shooter", "Indie Games", "Retro", "Mundo Abierto"]
     },
     {
-      "id": "4",
-      "title": "Anime",
+      "id": "3",
+      "title": "Animación y Comic",
       "icon": "📺",
-      "description": "Me gustan las caricaturas japonesas.",
+      "description": "Me gustan las caricaturas y el comic, sobre todo los japoneses (monas chinas).",
       "image": "hobbies/anime.jpg",
       "tags": ["Shonen", "Seinen", "Slice of Life", "Romance"]
     },
     {
-      "id": "3",
-      "title": "Manga",
-      "icon": "📚",
-      "description": "Leo mas mangas que anime, me gusta el comic y sobre todo si es japones.",
-      "image": "hobbies/manga.jpg",
-      "tags": ["Shonen", "Seinen"]
-    },
-    {
-      "id": "5",
-      "title": "Fotografía",
-      "icon": "📸",
-      "description": "A veces tomo fotos de cosas que me gustan.",
-      "image": "hobbies/fotografia.jpg",
-      "tags": ["Paisajes", "Retratos", "Nocturna", "Urbana", "Naturaleza"]
-    },
-    {
-      "id": "6",
+      "id": "4",
       "title": "Coding Side Projects",
       "icon": "⚡",
       "description": "Me gusta diseñar y programar sistemas, crear herramientas tecnologicas que sean utiles a mi mismo u otros.",
       "image": "hobbies/code.jpg",
-      "tags": ["Programacion", "Experimentos", "Arquitectura", "Sistemas", "Automatizacion"]
+      "tags": ["Programacion", "DIY", "Arduino", "Automatizacion"]
     },
     {
-        "id": "7",
-        "title": "Crear Contenido",
+        "id": "6",
+        "title": "Creacion de Contenido",
         "icon": "🎨",
-        "description": "Me gusta crear contenido digital, desde videos hasta blogs, compartiendo mis experiencias y conocimientos.",
+        "description": "He creado contenido digital, desde videos para youtube hasta Tik-Toks, me gusta el proceso de crear contenido multimedia.",
         "image": "hobbies/contenido.webp",
-        "tags": ["Videos", "Blogs", "Redes Sociales", "Fotografía", "Edición"]
+        "tags": ["Youtube", "Instagram", "X (antes Twitter)", "Tik-Tok"]
     }
   ]
 }

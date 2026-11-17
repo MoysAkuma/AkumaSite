@@ -1,13 +1,37 @@
 ---
 import '../styles/manga-global.css';
+import profileData from '../data/profile.json';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
 }
 
-const { title, description = "Mi sitio personal - Portfolio, proyectos y más" } = Astro.props;
+const { title, description } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL || '/';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(`${baseUrl}${profileData.avatar}`, Astro.site);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${Astro.site}#person`,
+  name: profileData.name,
+  jobTitle: 'Desarrollador Full Stack',
+  description: profileData.bio,
+  url: Astro.site,
+  image: socialImage.href,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Culiacán',
+    addressRegion: 'Sinaloa',
+    addressCountry: 'MX',
+  },
+  sameAs: [
+    profileData.social.github,
+    profileData.social.linkedin,
+    profileData.social.twitter,
+  ].filter(Boolean),
+};
 ---
 
 <!DOCTYPE html>
@@ -17,11 +41,29 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content={profileData.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl.href} />
     <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="AkumaSite" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:alt" content={`Fotografía de ${profileData.name}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.href} />
+    <meta name="twitter:image:alt" content={`Fotografía de ${profileData.name}`} />
+    <meta name="theme-color" content="#f5f0e6" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body class="manga-paper text-manga-black min-h-screen">
     <slot />
