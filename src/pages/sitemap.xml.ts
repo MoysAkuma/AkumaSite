@@ -1,4 +1,6 @@
 import type { APIRoute } from 'astro';
+import projectsData from '../data/projects.json';
+import portfolioData from '../data/portfolio.json';
 
 const pagePaths = [
   '/',
@@ -7,6 +9,8 @@ const pagePaths = [
   '/services/',
   '/hobbies/',
   '/manga-guide/',
+  ...projectsData.projects.map((project) => `/projects/${project.id}/`),
+  ...portfolioData.portfolio.map((item) => `/portfolio/${item.id}/`),
 ];
 
 export const GET: APIRoute = ({ site }) => {

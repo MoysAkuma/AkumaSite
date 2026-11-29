@@ -39,6 +39,14 @@
         "description": "He creado contenido digital, desde videos para youtube hasta Tik-Toks, me gusta el proceso de crear contenido multimedia.",
         "image": "hobbies/contenido.webp",
         "tags": ["Youtube", "Instagram", "X (antes Twitter)", "Tik-Tok"]
+    },
+    {
+        "id": "7",
+        "title": "Comedia",
+        "icon": "😂",
+        "description": "Me gusta el humor y la comedia, disfruto tanto de crear como de consumir contenido cómico, disfruto el humor absurdo, la ironia, el sarcasmo y la cultura general.",
+        "image": "hobbies/comedia.webp",
+        "tags": ["Stand-up", "Sketch", "Memes", "Improvisación"]
     }
   ]
 }

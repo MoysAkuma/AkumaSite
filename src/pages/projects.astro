@@ -8,7 +8,7 @@ import projectsData from '../data/projects.json';
 
 <BaseLayout
   title="Proyectos de contenido | Moises Moran"
-  description="Descubre los podcasts, playlists de YouTube y álbumes de Facebook creados o recomendados por Moises Moran."
+  description="Proyectos creados por moises no necesariamente relacinados al desarrollo de software."
 >
   <Navbar />
 
@@ -39,16 +39,24 @@ import projectsData from '../data/projects.json';
                 </span>
                 <h2 class="text-xl font-black mb-2 text-manga-black uppercase">{project.title}</h2>
                 <p class="text-manga-dark-gray mb-4 text-sm font-medium">{project.description}</p>
-                {project.link && (
+                <a href={`/projects/${project.id}`} class="manga-button text-sm inline-block mb-3">
+                  📄 Detalles
+                </a>
+                {(project.links && project.links.length > 0
+                  ? project.links
+                  : project.link
+                    ? [{ label: 'Ver proyecto', href: project.link }]
+                    : []
+                ).map((link) => (
                   <a
-                    href={project.link}
+                    href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="manga-button-red text-sm inline-block"
+                    class="manga-button-red text-sm inline-block mr-2"
                   >
-                    ▶ Ver contenido
+                    ▶ {link.label}
                   </a>
-                )}
+                ))}
               </div>
             </article>
           ))}

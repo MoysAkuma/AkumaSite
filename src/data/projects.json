@@ -2,40 +2,48 @@
   "projects": [
     {
       "id": "1",
-      "title": "Adondevamos.net",
-      "description": "Plataforma para mostrar tus viajes y votar por destinos deseados.",
-      "image": "portfolio/adondevamos.png",
-      "tags": ["React", "Node.js", "Supabase", "Redis", "Resend"],
-      "github": "https://github.com/MoysAkuma/adondevamos",
-      "demo": "https://adondevamos.net",
-      "featured": true
-    },
-    {
-      "id": "2",
       "title": "History Compas",
       "description": "MoysAkuma relata hechos historicos a LuisHongo con tematica norteña.",
       "image": "projects/historycompas.webp",
       "tags": ["Podcast", "Historia", "Youtube"],
       "year": "2022",
-      "featured": true
+      "featured": true,
+      "type": "Podcast",
+      "links": [
+        {
+          "label": "Playlist",
+          "href": "https://www.youtube.com/playlist?list=PLdiK_ILhipxzK8gvjXBr0OOGp-0B5BB7X"
+        },
+        {
+          "label": "Canal",
+          "href": "https://www.youtube.com/@historycompas773"
+        }
+      ],
+      "coworkers": [
+        {
+          "name": "LuisHongo",
+          "role": "Co-host",
+          "social": {
+            "twitter": "https://twitter.com/LuisHongon"
+          }
+        }
+      ]
     },
     {
-      "id": "3",
-      "title": "Control remoto para robot biologicamente inspirado",
-      "description": "Aplicacion para controlar de forma remota un robot inspirado biológicamente y aplicacion de algoritmos de redes neuronales para movimiento del robot.",
-      "image": "projects/robot_control.webp",
-      "tags": ["Robótica", "Appinventor", "Redes neuronales"],
-      "year": "2017",
-      "featured": false
-    },
-    {
-      "id": "4",
-      "title": "Carro a control remoto",
-      "description": "Proyecto de electronica para construir un carro a control remoto.",
-      "image": "projects/carro_control.webp",
-      "tags": ["Arduino", "Android Studio", "L293D", "Bluetooth"],
-      "year": "2016",
-      "featured": false
+      "id": "2",
+      "title": "Canal personal",
+      "description": "Mi canal personal de YouTube donde comparto contenido variado.",
+      "image": "projects/canalpersonal.webp",
+      "tags": ["YouTube", "Contenido", "Personal"],
+      "year": "2011",
+      "featured": false,
+      "type": "Canal de YouTube",
+      "links": [
+        {
+          "label": "Canal",
+          "href": "https://www.youtube.com/@moysakuma"
+        }
+      ]
     }
   ]
 }
