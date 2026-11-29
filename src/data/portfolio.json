@@ -38,46 +38,11 @@
     },
     {
       "id": "4",
-      "title": "Cita.me",
-      "category": "SaaS",
-      "description": "Plataforma para gestión de citas y reservas.",
-      "cover": "/projects/citame.jpg",
-      "images": ["/projects/citame.jpg"],
-      "github": "https://github.com/MoysAkuma/citame",
-      "tags": ["React", "Node.js", "PostgreSQL"],
-      "year": "2025"
-    },
-    {
-      "id": "5",
-      "title": "Control Espacios",
-      "category": "SaaS",
-      "description": "Plataforma para el control de salas, auditorios y espacios comunes.",
-      "cover": "/projects/control_espacios.jpg",
-      "images": ["/projects/control_espacios.jpg"],
-      "github": "https://github.com/MoysAkuma/control-espacios",
-      "link": "https://moysakuma.github.io/control-espacios/",
-      "tags": ["PHP", "HTML", "JavaScript", "MySql"],
-      "year": "2018"
-    },
-    {
-      "id": "6",
-      "title": "Clinica Dental San Fernando",
-      "category": "Pagina web",
-      "description": "Pagina web para la Clinica Dental San Fernando administrada por mi padre y hermana.",
-      "cover": "/projects/clinica_dental.jpg",
-      "images": ["/projects/clinica_dental.jpg"],
-      "github": "https://github.com/MoysAkuma/clinica-dental",
-      "link": "https://clinicasanfernandofront.vercel.app",
-      "tags": ["React", "Vite", "Supabase", "Express"],
-      "year": "2026"
-    },
-    {
-      "id": "7",
       "title": "Control remoto para robot biologicamente inspirado",
       "category": "Proyecto de Investigación",
       "description": "Aplicacion para controlar de forma remota un robot inspirado biológicamente y aplicacion de algoritmos de redes neuronales para movimiento del robot.",
-      "cover": "/projects/control.png",
-      "images": ["/projects/control.png"],
+      "cover": "/portfolio/control.png",
+      "images": ["/portfolio/control.png"],
       "tags": ["C", "Android Studio","Java" ,"Redes neuronales", ""],
       "year": "2017",
       "embed": {
@@ -93,6 +58,53 @@
           }
         }
       ]
+    },
+    {
+      "id": "5",
+      "title": "Proyectos de Robotica",
+      "category": "Robotica",
+      "description": "Diversos proyectos de robotica realizados.",
+      "cover": "/portfolio/robotica/carro_remoto.gif",
+      "images": ["/portfolio/robotica/carro_remoto.gif"],
+      "github": "https://github.com/MoysAkuma/Practicas_Arduino",
+      "tags": ["Arduino", "Robotica", "C"],
+      "year": "2025"
+    },
+    {
+      "id": "6",
+      "title": "Cita.me",
+      "category": "SaaS",
+      "description": "Plataforma para gestión de citas y reservas.",
+      "cover": "/img/UnderConstruction.png",
+      "images": ["/img/UnderConstruction.png"],
+      "github": "https://github.com/MoysAkuma/citame",
+      "tags": ["React", "Node.js", "PostgreSQL"],
+      "year": "2025"
+    },
+    {
+      "id": "7",
+      "title": "Control Espacios",
+      "category": "SaaS",
+      "description": "Plataforma para el control de salas, auditorios y espacios comunes.",
+      "cover": "/img/UnderConstruction.png",
+      "images": ["/img/UnderConstruction.png"],
+      "github": "https://github.com/MoysAkuma/control-espacios",
+      "link": "https://moysakuma.github.io/control-espacios/",
+      "tags": ["PHP", "HTML", "JavaScript", "MySql"],
+      "year": "2018"
+    },
+    {
+      "id": "8",
+      "title": "Clinica Dental San Fernando",
+      "category": "Pagina web",
+      "description": "Pagina web para la Clinica Dental San Fernando administrada por mi padre y hermana.",
+      "cover": "/img/UnderConstruction.png",
+      "images": ["/img/UnderConstruction.png"],
+      "github": "https://github.com/MoysAkuma/clinica-dental",
+      "link": "https://clinicasanfernandofront.vercel.app",
+      "tags": ["React", "Vite", "Supabase", "Express"],
+      "year": "2026"
     }
+    
   ]
 }
