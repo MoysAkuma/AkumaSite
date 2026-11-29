@@ -4,18 +4,18 @@
       "id": "1",
       "title": "Desarrollo de Software",
       "icon": "💻",
-      "description": "Creación de sitios web y aplicaciones web modernas, responsivas y optimizadas.",
+      "description": "Desarrollo de software a la medida.",
       "features": [
-        "Sitios web responsive",
-        "Aplicaciones web SPA",
-        "E-commerce personalizado",
-        "Optimización SEO"
+        "Paginas web estáticas y dinámicas",
+        "Microservicios",
+        "Automatizaciones",
+        "Chatbots"
       ],
       "price": "Desde $500"
     },
     {
       "id": "2",
-      "title": "Consulta informática",
+      "title": "Consultoría informática",
       "icon": "💻",
       "description": "Asesoramiento y soporte en tecnología y sistemas informáticos.",
       "features": [

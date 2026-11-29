@@ -150,11 +150,11 @@ Edita `src/data/profile.json`:
 
 ### 3. Portfolio
 
-Edita `src/data/portfolio.json` para añadir o modificar trabajos.
+Edita `src/data/portfolio.json` para añadir o modificar proyectos de tecnología y desarrollo. Los proyectos pueden incluir colaboradores mediante `coworkers`, con `name`, `role` y enlaces opcionales en `social`.
 
 ### 4. Proyectos
 
-Edita `src/data/projects.json` para añadir tus proyectos de código abierto.
+Edita `src/data/projects.json` para añadir podcasts, playlists de YouTube o álbumes de Facebook. Cada elemento puede incluir `type`, `title`, `description`, `link` e `image`. Para mostrar colaboradores, añade `coworkers` con su `name`, `role` y enlaces opcionales en `social` (`github`, `linkedin`, `twitter`, `instagram`, `youtube`, `facebook` o `website`).
 
 ### 5. Servicios
 
@@ -205,8 +205,8 @@ npm run build
 ## 🎯 Rutas del Sitio
 
 - `/` - Página de inicio
-- `/portfolio` - Galería de trabajos
-- `/projects` - Proyectos de código abierto
+- `/portfolio` - Proyectos de tecnología y desarrollo
+- `/projects` - Podcasts, playlists de YouTube y álbumes de Facebook
 - `/services` - Servicios ofrecidos
 - `/hobbies` - Intereses personales
 

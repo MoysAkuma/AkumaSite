@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import portfolioData from '../../data/portfolio.json';
+
+export function getStaticPaths() {
+  return portfolioData.portfolio.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL || '/';
+const resolveSrc = (src: string) => (src.startsWith('/') ? src : `${baseUrl}${src}`);
+const coverSrc = resolveSrc(item.cover);
+const galleryImages = (item.images ?? []).map(resolveSrc);
+const links = [
+  { label: '🚀 Live', href: item.link },
+  { label: '💻 Código', href: item.github },
+].filter((link) => link.href);
+
+const socialLabels = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  twitter: 'Twitter',
+  instagram: 'Instagram',
+  youtube: 'YouTube',
+  facebook: 'Facebook',
+  website: 'Sitio web',
+};
+---
+
+<BaseLayout
+  title={`${item.title} | Portfolio | Moises Moran`}
+  description={item.description}
+>
+  <Navbar />
+
+  <section class="py-16 bg-manga-cream relative overflow-hidden">
+    <div class="absolute inset-0 screentone-light opacity-5"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <a href="/portfolio" class="manga-button text-sm inline-block mb-8">← Volver al portfolio</a>
+      <h1 class="text-4xl md:text-5xl font-black text-manga-black mb-4 uppercase">
+        <span class="inline-block border-b-6 border-accent-red pb-2">{item.title}</span>
+      </h1>
+      <div class="flex flex-wrap gap-3 items-center">
+        <span class="px-3 py-1 bg-manga-black text-white text-xs font-black uppercase border-2 border-manga-black shadow-manga-sm">
+          {item.category}
+        </span>
+        {item.year && <span class="text-sm text-manga-dark-gray font-bold">{item.year}</span>}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-manga-paper">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <article class="manga-panel overflow-hidden">
+        <div class="bg-manga-light-gray overflow-hidden border-b-3 border-manga-black">
+          <img
+            src={coverSrc}
+            alt={item.title}
+            class="block w-full h-auto"
+            onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-64 items-center justify-center bg-gradient-to-br from-primary-200 to-primary-400">
+            <span class="text-6xl opacity-50">🎨</span>
+          </div>
+        </div>
+        {galleryImages.length > 0 && (
+          <div class="flex gap-4 overflow-x-auto p-4 bg-manga-cream border-b-3 border-manga-black">
+            {galleryImages.map((src) => (
+              <img
+                src={src}
+                alt={item.title}
+                loading="lazy"
+                class="h-48 w-auto shrink-0 object-cover border-3 border-manga-black"
+                onerror="this.onerror=null; this.style.display='none';"
+              />
+            ))}
+          </div>
+        )}
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl font-black text-manga-black uppercase mb-4">Descripción</h2>
+          <p class="text-manga-dark-gray font-medium text-lg mb-8">{item.description}</p>
+
+          {item.embed && item.embed.src && (
+            <section class="mb-8">
+              <h2 class="text-2xl font-black text-manga-black uppercase mb-4">
+                {item.embed.title || 'Presentación'}
+              </h2>
+              <div class="border-3 border-manga-black overflow-hidden bg-manga-light-gray">
+                <iframe
+                  src={item.embed.src}
+                  title={item.embed.title || item.title}
+                  class="block w-full h-[299px]"
+                  frameborder="0"
+                  allowfullscreen
+                  mozallowfullscreen
+                  webkitallowfullscreen
+                ></iframe>
+              </div>
+            </section>
+          )}
+
+          {item.tags && item.tags.length > 0 && (
+            <>
+              <h2 class="text-2xl font-black text-manga-black uppercase mb-4">Tecnologías</h2>
+              <div class="flex flex-wrap gap-2 mb-8">
+                {item.tags.map((tag) => (
+                  <span class="px-2 py-1 bg-manga-black text-white text-xs font-black uppercase">{tag}</span>
+                ))}
+              </div>
+            </>
+          )}
+
+          {item.coworkers && item.coworkers.length > 0 && (
+            <section class="mb-8">
+              <h2 class="text-2xl font-black text-manga-black uppercase mb-4">Colaboradores</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {item.coworkers.map((coworker) => {
+                  const socialLinks = Object.entries(coworker.social || {}).filter(([, href]) => href);
+
+                  return (
+                    <article class="border-3 border-manga-black bg-manga-cream p-4 shadow-manga-sm">
+                      <h3 class="text-lg font-black text-manga-black uppercase">{coworker.name}</h3>
+                      {coworker.role && (
+                        <p class="text-sm text-manga-dark-gray font-bold mb-3">{coworker.role}</p>
+                      )}
+                      {socialLinks.length > 0 && (
+                        <div class="flex flex-wrap gap-2">
+                          {socialLinks.map(([network, href]) => (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="px-3 py-1 bg-white border-2 border-manga-black text-xs font-black uppercase hover:bg-accent-red hover:text-white transition-colors"
+                            >
+                              {socialLabels[network] || network}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {links.length > 0 && (
+            <div class="flex flex-wrap gap-3">
+              {links.map((link, index) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={index === 0 ? 'manga-button-red text-sm' : 'manga-button text-sm'}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

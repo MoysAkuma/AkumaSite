@@ -1,10 +1,10 @@
 {
   "name": "Moises Moran",
-  "title": "Desarrollador Full Stack que busca democratizar la programación, crear contenido sobre el proceso de creacion de sistemas y ganarse la vida haciendo lo que ama.",
+  "title": "Desarrollador Full Stack, Creador de contenido, Cientifico loco.",
   "email": "moises.moran.dev@gmail.com",
   "phone": "+6673723471",
   "location": "Culiacan, Sinaloa, México",
-  "bio": "Naci en un pueblo pequeño, decidi dedicar mi vida en a crear sistemas y ayudar a los demás con lo que se hacer.",
+  "bio": "Sinaloense, weeb, enemigo del pensamiento magico, Red Mage of Code & padre de familia.",
   "avatar": "avatar.jpg",
   "social": {
     "github": "https://github.com/moysakuma",
@@ -13,12 +13,12 @@
     "email": "mailto:moises.moran.dev@gmail.com"
   },
   "skills": [
-    "JavaScript",
-    "TypeScript",
+    "JavaScript/TypeScript",
+    "HTML/CSS",
     "React",
     "Java",
-    "Spring Boot",
-    "Node.js",
+    "Microservicios (Spring Boot)",
+    "APIs",
     "Express",
     "Git"
   ]

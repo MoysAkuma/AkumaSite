@@ -3,12 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import portfolioData from '../data/portfolio.json';
+import backlogData from '../data/backlog.json';
 
 const baseUrl = import.meta.env.BASE_URL || '/';
 const categories = [...new Set(portfolioData.portfolio.map(item => item.category))];
 ---
 
-<BaseLayout title="Portfolio - Mi Sitio Personal">
+<BaseLayout
+  title="Portafolio de proyectos de software | Moises Moran"
+  description="Proyectos de software de Moises Moran, desarrollador Full Stack en Culiacán. Explora trabajos con React, Node.js y más."
+>
   <Navbar />
   
   <!-- Header con estilo manga -->
@@ -16,9 +20,9 @@ const categories = [...new Set(portfolioData.portfolio.map(item => item.category
     <div class="absolute inset-0 screentone-light opacity-5"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
       <h1 class="text-6xl font-black text-manga-black mb-4 uppercase">
-        <span class="inline-block border-b-6 border-accent-red pb-2">🎨 Portfolio</span>
+        <span class="inline-block border-b-6 border-accent-red pb-2">💻 Portafolio</span>
       </h1>
-      <p class="text-xl text-manga-dark-gray font-bold">Trabajos realizados y casos de éxito</p>
+      <p class="text-xl text-manga-dark-gray font-bold">Proyectos de desarrollo de software</p>
     </div>
   </section>
 
@@ -51,7 +55,7 @@ const categories = [...new Set(portfolioData.portfolio.map(item => item.category
           >
             <div class="relative aspect-video bg-manga-light-gray overflow-hidden border-b-3 border-manga-black">
               <img 
-                src={`${baseUrl}${item.image}`}
+                src={item.cover.startsWith('/') ? item.cover : `${baseUrl}${item.cover}`}
                 alt={item.title}
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -66,26 +70,81 @@ const categories = [...new Set(portfolioData.portfolio.map(item => item.category
                 <span class="px-3 py-1 bg-manga-black text-white text-xs font-black uppercase border-2 border-manga-black shadow-manga-sm">
                   {item.category}
                 </span>
-                <span class="text-sm text-manga-dark-gray font-bold">{item.year}</span>
+                {item.year && <span class="text-sm text-manga-dark-gray font-bold">{item.year}</span>}
               </div>
               <h3 class="text-xl font-black mb-2 text-manga-black uppercase">
                 {item.title}
               </h3>
               <p class="text-manga-dark-gray mb-4 font-medium">{item.description}</p>
-              {item.link && (
-                <a 
-                  href={item.link} 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="manga-button text-sm inline-block"
-                >
-                  ⚡ Ver sitio
-                </a>
+              {item.tags && (
+                <div class="flex flex-wrap gap-2 mb-4">
+                  {item.tags.map((tag) => (
+                    <span class="px-2 py-1 bg-manga-black text-white text-xs font-black uppercase">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               )}
+              <div class="flex flex-wrap gap-3">
+                <a href={`/portfolio/${item.id}`} class="manga-button text-sm">
+                  📄 Detalles
+                </a>
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="manga-button-red text-sm"
+                  >
+                    🚀 Live
+                  </a>
+                )}
+                {item.github && (
+                  <a
+                    href={item.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="manga-button text-sm"
+                  >
+                    💻 Código
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))}
       </div>
+
+      <section class="mt-20 border-t-4 border-manga-black pt-12" aria-labelledby="backlog-heading">
+        <div class="text-center mb-10">
+          <h2 id="backlog-heading" class="text-4xl font-black text-manga-black mb-3 uppercase">
+            <span class="inline-block border-b-4 border-accent-red pb-2">📋 Backlog</span>
+          </h2>
+          <p class="text-lg text-manga-dark-gray font-bold">
+            Proyectos por iniciar o en desarrollo, con su estado actual.
+          </p>
+        </div>
+
+        {backlogData.backlog.length > 0 ? (
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {backlogData.backlog.map((item) => (
+              <article class="manga-panel panel-appear">
+                <div class="flex justify-between items-start gap-4 mb-4">
+                  <h3 class="text-xl font-black text-manga-black uppercase">{item.title}</h3>
+                  <span class="shrink-0 px-3 py-1 bg-accent-red text-white text-xs font-black uppercase border-2 border-manga-black">
+                    {item.status}
+                  </span>
+                </div>
+                <p class="text-manga-dark-gray font-medium">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="manga-panel max-w-2xl mx-auto text-center text-manga-dark-gray font-bold">
+            No hay proyectos en el backlog por ahora.
+          </p>
+        )}
+      </section>
     </div>
   </section>
 
