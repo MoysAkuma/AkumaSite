@@ -4,6 +4,9 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import projectsData from '../data/projects.json';
 
+const baseUrl = import.meta.env.BASE_URL || '/';
+const getImageSrc = (image: string) =>
+  image.startsWith('/') ? image : `${baseUrl}${image}`;
 ---
 
 <BaseLayout
@@ -30,7 +33,7 @@ import projectsData from '../data/projects.json';
             <article class="manga-panel manga-zoom panel-appear overflow-hidden">
               {project.image && (
                 <div class="aspect-video bg-manga-light-gray overflow-hidden border-b-3 border-manga-black">
-                  <img src={project.image} alt={project.title} class="w-full h-full object-cover" />
+                  <img src={getImageSrc(project.image)} alt={project.title} class="w-full h-full object-cover" />
                 </div>
               )}
               <div class="p-6 relative">

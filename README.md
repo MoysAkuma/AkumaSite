@@ -1,4 +1,4 @@
-# AkumaSite - Personal Portfolio
+# AkumaSite - Personal Portfolio v2.01
 
 Sitio web personal construido con Astro y Tailwind CSS, desplegado en GitHub Pages.
 
@@ -15,6 +15,9 @@ Sitio web personal construido con Astro y Tailwind CSS, desplegado en GitHub Pag
 - ⚡ Rendimiento optimizado con Astro
 - 🎯 Sin backend - 100% estático
 - 💥 Efectos especiales: paneles manga, burbujas de diálogo, texto de impacto
+- 📄 Páginas de detalle para cada proyecto y elemento del portafolio
+- 🔍 `sitemap.xml` y `robots.txt` generados automáticamente en el build
+- 🌐 Dominio personalizado (`moysakuma.me`) mediante `public/CNAME`
 
 ## 🎌 Tema Manga
 
@@ -36,8 +39,11 @@ Visita `/manga-guide` en tu sitio para ver todos los componentes y estilos dispo
 
 ```
 /
-├── public/              # Archivos estáticos
-│   └── favicon.svg
+├── public/              # Archivos estáticos (imágenes, favicon, CNAME)
+│   ├── favicon.svg
+│   ├── CNAME
+│   ├── portfolio/       # Imágenes del portafolio
+│   └── projects/        # Imágenes de proyectos
 ├── src/
 │   ├── components/      # Componentes reutilizables
 │   │   ├── Navbar.astro
@@ -48,6 +54,7 @@ Visita `/manga-guide` en tu sitio para ver todos los componentes y estilos dispo
 │   │   ├── profile.json
 │   │   ├── portfolio.json
 │   │   ├── projects.json
+│   │   ├── backlog.json
 │   │   ├── services.json
 │   │   └── hobbies.json
 │   ├── layouts/        # Layouts de página
@@ -57,10 +64,16 @@ Visita `/manga-guide` en tu sitio para ver todos los componentes y estilos dispo
 │   └── pages/          # Páginas del sitio
 │       ├── index.astro
 │       ├── portfolio.astro
+│       ├── portfolio/
+│       │   └── [id].astro     # Detalle de portafolio
 │       ├── projects.astro
+│       ├── projects/
+│       │   └── [id].astro     # Detalle de proyecto
 │       ├── services.astro
 │       ├── hobbies.astro
-│       └── manga-guide.astro  # Guía de estilos
+│       ├── manga-guide.astro  # Guía de estilos
+│       ├── robots.txt.ts      # Generado en build
+│       └── sitemap.xml.ts     # Generado en build
 ├── astro.config.mjs
 ├── tailwind.config.mjs  # Configuración con tema manga
 ├── MANGA-THEME.md      # Documentación del tema manga
@@ -150,11 +163,13 @@ Edita `src/data/profile.json`:
 
 ### 3. Portfolio
 
-Edita `src/data/portfolio.json` para añadir o modificar proyectos de tecnología y desarrollo. Los proyectos pueden incluir colaboradores mediante `coworkers`, con `name`, `role` y enlaces opcionales en `social`.
+Edita `src/data/portfolio.json` para añadir o modificar proyectos de tecnología y desarrollo. Cada elemento usa `id`, `title`, `category`, `description`, `cover`, `images`, `year`, `github`, `link` y `tags`. Las imágenes van en `public/portfolio/`. Los proyectos pueden incluir colaboradores mediante `coworkers`, con `name`, `role` y enlaces opcionales en `social`.
 
 ### 4. Proyectos
 
-Edita `src/data/projects.json` para añadir podcasts, playlists de YouTube o álbumes de Facebook. Cada elemento puede incluir `type`, `title`, `description`, `link` e `image`. Para mostrar colaboradores, añade `coworkers` con su `name`, `role` y enlaces opcionales en `social` (`github`, `linkedin`, `twitter`, `instagram`, `youtube`, `facebook` o `website`).
+Edita `src/data/projects.json` para añadir podcasts, playlists de YouTube o álbumes de Facebook. Cada elemento usa `id` (único, usado en la URL `/projects/<id>`), `title`, `description`, `type`, `image`, `tags`, `year`, `featured`, `links` (lista de `{ label, href }`) y opcionalmente `coworkers`. Para mostrar colaboradores, añade `coworkers` con su `name`, `role` y enlaces opcionales en `social` (`github`, `linkedin`, `twitter`, `instagram`, `youtube`, `facebook` o `website`).
+
+Las rutas de `image` sin `/` inicial se resuelven contra `BASE_URL`, por lo que basta con escribir `projects/mi-imagen.webp` (el archivo va en `public/projects/`).
 
 ### 5. Servicios
 
@@ -164,23 +179,27 @@ Edita `src/data/services.json` para personalizar los servicios que ofreces.
 
 Edita `src/data/hobbies.json` para mostrar tus intereses personales.
 
+### 7. Backlog
+
+Edita `src/data/backlog.json` para llevar la lista de proyectos en diseño o planeados, con `id`, `title`, `description`, `tags`, `year` y `status`.
+
 ## 🚀 Deploy a GitHub Pages
 
 ### Método Automático (Recomendado)
 
 1. Crea un repositorio en GitHub
-2. Sube tu código:
+2. Sube tu código a la rama `master` (el workflow `.github/workflows/deploy.yml` se ejecuta solo con pushes a esa rama):
 ```bash
 git add .
 git commit -m "Initial commit"
-git branch -M main
+git branch -M master
 git remote add origin https://github.com/MoysAkuma/AkumaSite.git
-git push -u origin main
+git push -u origin master
 ```
 
 3. Ve a Settings → Pages en tu repositorio de GitHub
 4. En "Source", selecciona "GitHub Actions"
-5. El workflow se ejecutará automáticamente y tu sitio estará disponible en `https://MoysAkuma.github.io/AkumaSite`
+5. El workflow compila con `npm run build` y publica `dist/`. El sitio se sirve en el dominio definido en `public/CNAME` (`https://moysakuma.me`) y en `site` de `astro.config.mjs`. Cambia ambos si usas otro dominio.
 
 ### Deploy Manual
 
@@ -206,9 +225,13 @@ npm run build
 
 - `/` - Página de inicio
 - `/portfolio` - Proyectos de tecnología y desarrollo
+- `/portfolio/<id>` - Detalle de un elemento del portafolio
 - `/projects` - Podcasts, playlists de YouTube y álbumes de Facebook
+- `/projects/<id>` - Detalle de un proyecto
 - `/services` - Servicios ofrecidos
 - `/hobbies` - Intereses personales
+- `/manga-guide` - Guía de estilos manga
+- `/sitemap.xml` y `/robots.txt` - Generados en el build a partir de los datos JSON
 
 ## 📄 Licencia
 
